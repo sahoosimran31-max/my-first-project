@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amrit Doodh | Fresh Dairy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-light': '#BEE3F8',
+                        'brand-medium': '#63B3ED',
+                        'brand-maroon': '#4A2C2A', // Maroon-Brown for text
+                    },
+                    borderRadius: {
+                        'xl-custom': '16px',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; color: #4A2C2A; }
+        .bg-blue-gradient { background: linear-gradient(135deg, #BEE3F8 0%, #63B3ED 100%); }
+        .splash-fade { animation: fadeOut 2s forwards; }
+        @keyframes fadeOut { 0% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+        .soft-shadow { box-shadow: 0 4px 15px rgba(99, 179, 237, 0.1); }
+    </style>
+</head>
+<body class="bg-slate-50">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        const { 
+            Plus, Minus, Calendar, Home, BarChart2, 
+            User, CheckCircle, XCircle, LogOut, Copy, ChevronRight 
+        } = lucide;
+
+        // --- SPLASH SCREEN ---
+        const SplashScreen = () => (
+            <div className="fixed inset-0 z-[100] bg-blue-gradient flex flex-col items-center justify-center splash-fade">
+                <div className="w-32 h-32 bg-white rounded-full flex items-center justify-center shadow-2xl mb-4">
+                    <h1 className="text-brand-maroon font-black text-xl tracking-tighter">AMRIT</h1>
+                </div>
+                <h2 className="text-white font-bold tracking-widest uppercase">Purely Fresh</h2>
+            </div>
+        );
+
+        // --- OTP LOGIN ---
+        const LoginScreen = ({ onLogin }) => (
+            <div className="min-h-screen flex items-center justify-center px-6">
+                <div className="w-full max-w-md bg-white p-10 rounded-xl-custom shadow-2xl text-center">
+                    <h2 className="text-3xl font-extrabold mb-2">Welcome</h2>
+                    <p className="text-gray-400 mb-8">Enter your mobile to receive OTP</p>
+                    <input type="tel" placeholder="+91 00000 00000" className="w-full bg-brand-light/20 border-none p-4 rounded-xl-custom mb-4 text-center text-lg font-bold outline-none ring-2 ring-transparent focus:ring-brand-medium transition-all" />
+                    <button onClick={onLogin} className="w-full bg-blue-gradient text-white py-4 rounded-xl-custom font-bold shadow-lg shadow-brand-medium/30 hover:scale-[1.02] transition-transform">Get OTP</button>
+                </div>
+            </div>
+        );
+
+        // --- ADMIN DASHBOARD ---
+        const AdminDashboard = ({ setView }) => {
+            const [qty, setQty] = useState(1.0);
+            return (
+                <div className="pb-20">
+                    <div className="bg-blue-gradient p-8 pt-12 rounded-b-[40px] text-white shadow-lg">
+                        <div className="flex justify-between items-center mb-8">
+                            <h1 className="text-2xl font-black italic">AMRIT ADMIN</h1>
+                            <LogOut size={20} />
+                        </div>
+                        <div className="grid grid-cols-3 gap-4 text-center">
+                            <div className="bg-white/20 p-4 rounded-xl-custom backdrop-blur-md">
+                                <p className="text-[10px] uppercase font-bold opacity-80">Users</p>
+                                <p className="text-xl font-black">128</p>
+                            </div>
+                            <div className="bg-white/20 p-4 rounded-xl-custom backdrop-blur-md">
+                                <p className="text-[10px] uppercase font-bold opacity-80">Liters</p>
+                                <p className="text-xl font-black">240</p>
+                            </div>
+                            <div className="bg-white/20 p-4 rounded-xl-custom backdrop-blur-md">
+                                <p className="text-[10px] uppercase font-bold opacity-80">Pending</p>
+                                <p className="text-xl font-black">12</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="p-6 space-y-6">
+                        <h3 className="font-bold text-lg flex items-center gap-2"><div className="w-1 h-5 bg-brand-medium rounded-full"></div> Quick Delivery Update</h3>
+                        <div className="bg-white p-6 rounded-xl-custom soft-shadow">
+                            <div className="flex justify-between items-center mb-6">
+                                <div>
+                                    <p className="font-bold text-brand-maroon">Rajesh Kumar</p>
+                                    <p className="text-xs text-gray-400">Sector 4 • Morning</p>
+                                </div>
+                                <span className="bg-brand-light px-3 py-1 rounded-full text-[10px] font-bold">TODAY</span>
+                            </div>
+                            <div className="flex items-center justify-between bg-slate-50 p-4 rounded-xl-custom">
+                                <button onClick={() => setQty(q => Math.max(0, q-0.5))} className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-sm text-brand-medium font-bold text-xl"><Minus size={20}/></button>
+                                <div className="text-center">
+                                    <input type="number" value={qty} className="w-16 bg-transparent text-center font-black text-2xl outline-none" readOnly />
+                                    <p className="text-[10px] font-bold text-gray-400">LITERS</p>
+                                </div>
+                                <button onClick={() => setQty(q => q+0.5)} className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-sm text-brand-medium font-bold text-xl"><Plus size={20}/></button>
+                            </div>
+                            <button className="w-full mt-6 bg-brand-medium text-white py-4 rounded-xl-custom font-bold">Mark Delivered</button>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        // --- CUSTOMER HOME ---
+        const CustomerHome = () => (
+            <div className="pb-20">
+                <div className="bg-blue-gradient p-8 pt-12 rounded-b-[40px] text-brand-maroon shadow-lg relative overflow-hidden">
+                    <div className="relative z-10 flex justify-between items-center mb-10">
+                        <div>
+                            <p className="text-sm font-bold opacity-70">Good Morning,</p>
+                            <h2 className="text-3xl font-black">Siddharth</h2>
+                        </div>
+                        <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-lg"><User /></div>
+                    </div>
+                    <div className="relative z-10 bg-white p-6 rounded-xl-custom flex items-center justify-between shadow-xl">
+                        <div className="flex items-center gap-4">
+                            <div className="p-3 bg-green-100 rounded-full text-green-600"><CheckCircle size={24}/></div>
+                            <div>
+                                <p className="text-[10px] font-bold text-gray-400 uppercase">Today's Status</p>
+                                <p className="font-bold">1.5L Delivered</p>
+                            </div>
+                        </div>
+                        <ChevronRight className="text-gray-300" />
+                    </div>
+                </div>
+
+                <div className="p-6">
+                    <div className="bg-white p-6 rounded-xl-custom soft-shadow border-l-4 border-brand-medium">
+                        <div className="flex justify-between items-center">
+                            <div className="flex items-center gap-3">
+                                <Calendar size={20} className="text-brand-medium"/>
+                                <p className="font-bold text-sm uppercase">Monthly Summary</p>
+                            </div>
+                            <Copy size={16} className="text-gray-400 cursor-pointer" />
+                        </div>
+                        <p className="mt-4 text-sm text-gray-600 italic">"Hey Siddharth, in December you received 42 liters. Your bill is ₹3,360."</p>
+                    </div>
+                </div>
+            </div>
+        );
+
+        // --- PAUSE DELIVERY SCREEN ---
+        const PauseDelivery = () => (
+            <div className="p-6 pt-12 animate-fade">
+                <h2 className="text-2xl font-black mb-6">Pause Delivery</h2>
+                <div className="bg-white rounded-xl-custom p-6 soft-shadow mb-6">
+                    <div className="grid grid-cols-7 gap-2 mb-4 text-center text-[10px] font-bold text-gray-400 uppercase">
+                        {['M','T','W','T','F','S','S'].map(d => <div key={d}>{d}</div>)}
+                    </div>
+                    <div className="grid grid-cols-7 gap-2 text-center">
+                        {[...Array(30)].map((_, i) => (
+                            <div key={i} className={`p-2 rounded-lg text-sm font-bold ${i > 10 && i < 15 ? 'bg-brand-medium text-white' : 'bg-gray-50 text-gray-600'}`}>
+                                {i + 1}
+                            </div>
+                        ))}
+                    </div>
+                </div>
+                <div className="bg-brand-light p-6 rounded-xl-custom text-center mb-6">
+                    <p className="text-xs font-bold text-brand-medium uppercase tracking-widest mb-1">Paused from</p>
+                    <p className="font-bold">Dec 11 → Dec 15</p>
+                </div>
+                <button className="w-full bg-brand-medium text-white py-4 rounded-xl-custom font-bold shadow-lg">Set Pause Dates</button>
+            </div>
+        );
+
+        // --- MAIN APP ---
+        const App = () => {
+            const [view, setView] = useState('login');
+            const [showSplash, setShowSplash] = useState(true);
+            const [role, setRole] = useState('customer'); // 'customer' or 'admin'
+
+            useEffect(() => {
+                const timer = setTimeout(() => setShowSplash(false), 2000);
+                return () => clearTimeout(timer);
+            }, []);
+
+            if (showSplash) return <SplashScreen />;
+            if (view === 'login') return <LoginScreen onLogin={() => setView('role-select')} />;
+            
+            if (view === 'role-select') return (
+                <div className="min-h-screen flex flex-col items-center justify-center p-6 bg-brand-light/20">
+                    <h2 className="text-2xl font-black mb-8">Access Role</h2>
+                    <div className="grid grid-cols-2 gap-6 w-full max-w-sm">
+                        <button onClick={() => {setRole('admin'); setView('app')}} className="bg-white p-8 rounded-xl-custom shadow-lg flex flex-col items-center"><BarChart2 className="mb-2 text-brand-medium" /> <span className="text-xs font-bold">ADMIN</span></button>
+                        <button onClick={() => {setRole('customer'); setView('app')}} className="bg-white p-8 rounded-xl-custom shadow-lg flex flex-col items-center"><Home className="mb-2 text-brand-medium" /> <span className="text-xs font-bold">USER</span></button>
+                    </div>
+                </div>
+            );
+
+            return (
+                <div className="min-h-screen bg-slate-50 max-w-md mx-auto relative shadow-2xl overflow-hidden">
+                    {role === 'admin' ? (
+                        <div className="flex">
+                            <div className="w-full"><AdminDashboard /></div>
+                            {/* Simple Sidebar for Admin */}
+                            <div className="fixed top-0 right-0 h-full w-16 bg-white border-l border-gray-100 flex flex-col items-center pt-20 space-y-10 shadow-lg">
+                                <BarChart2 size={24} className="text-brand-medium"/>
+                                <User size={24} className="text-gray-300"/>
+                                <Calendar size={24} className="text-gray-300"/>
+                            </div>
+                        </div>
+                    ) : (
+                        <div>
+                            {view === 'app' && <CustomerHome />}
+                            {view === 'pause' && <PauseDelivery />}
+                            {view === 'summary' && <div className="p-10 text-center font-bold">Monthly Data Visualization Coming Soon</div>}
+                            
+                            {/* BOTTOM NAV FOR CUSTOMER */}
+                            <nav className="fixed bottom-0 left-0 right-0 max-w-md mx-auto bg-white/80 backdrop-blur-md h-20 border-t border-gray-100 flex justify-around items-center px-4 rounded-t-3xl">
+                                <button onClick={() => setView('app')} className={`flex flex-col items-center ${view === 'app' ? 'text-brand-medium' : 'text-gray-300'}`}><Home size={22} /><span className="text-[10px] font-bold mt-1 uppercase">Home</span></button>
+                                <button onClick={() => setView('pause')} className={`flex flex-col items-center ${view === 'pause' ? 'text-brand-medium' : 'text-gray-300'}`}><Calendar size={22} /><span className="text-[10px] font-bold mt-1 uppercase">Pause</span></button>
+                                <button onClick={() => setView('summary')} className={`flex flex-col items-center ${view === 'summary' ? 'text-brand-medium' : 'text-gray-300'}`}><BarChart2 size={22} /><span className="text-[10px] font-bold mt-1 uppercase">Stats</span></button>
+                            </nav>
+                        </div>
+                    )}
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
